@@ -1,0 +1,138 @@
+GITHUB TEAM WORKFLOW — COMMANDS CHEAT SHEET
+===========================================
+
+Replace:
+- REPOSITORY_URL with the GitHub HTTPS repository URL
+- REPOSITORY_NAME with the downloaded repository folder name
+- BRANCH_NAME with the actual branch name
+
+1. FIRST-TIME SETUP — BRANCH CREATOR
+------------------------------------
+# Create a branch locally (if not already created)
+git switch -c BRANCH_NAME
+
+# Push the branch to GitHub and set its upstream
+git push -u origin BRANCH_NAME
+
+If the branch was created directly on GitHub, you do not need to create it locally.
+To get it locally:
+git fetch origin
+git switch -c BRANCH_NAME origin/BRANCH_NAME
+
+
+2. GIVE ANOTHER PERSON ACCESS — REPOSITORY CREATOR
+--------------------------------------------------
+This is done on GitHub website, not in the terminal:
+Repository → Settings → Collaborators → Add people
+Enter their GitHub username and send the invitation.
+They must accept the invitation.
+
+Note: For a personal repository, collaborator access is repository-wide,
+not limited to one branch. Check branch protection rules if pushes are blocked.
+
+
+3. CLONE THE REPOSITORY — OTHER TEAM MEMBER
+-------------------------------------------
+# Go to the folder where you want the project downloaded
+cd Desktop
+
+# Download the repository
+git clone REPOSITORY_URL
+
+# Enter the downloaded project folder
+cd REPOSITORY_NAME
+
+# Open the project in VS Code
+code .
+
+
+4. GET AND SWITCH TO AN EXISTING GITHUB BRANCH — OTHER TEAM MEMBER
+------------------------------------------------------------------
+# Download the latest branch information
+git fetch origin
+
+# Create a local branch that tracks the remote branch
+git switch -c BRANCH_NAME origin/BRANCH_NAME
+
+If the local branch already exists, use:
+git switch BRANCH_NAME
+
+
+5. BEFORE STARTING WORK
+-----------------------
+# Switch to the branch you are working on
+git switch BRANCH_NAME
+
+# Download and integrate the latest changes from that branch
+git pull origin BRANCH_NAME
+
+
+6. SAVE AND UPLOAD CHANGES — ANY TEAM MEMBER
+--------------------------------------------
+# Check changed files
+git status
+
+# Stage all changes in the current folder
+git add .
+
+# Commit the changes
+git commit -m "Describe your changes"
+
+# Push commits to GitHub
+git push origin BRANCH_NAME
+
+For a branch's first push, set its upstream:
+git push -u origin BRANCH_NAME
+
+
+7. SEE ANOTHER PERSON'S PUSHED FILES
+------------------------------------
+On GitHub website:
+Repository → branch dropdown → select BRANCH_NAME
+The files pushed to that branch will appear.
+
+To get those changes on your own computer:
+git switch BRANCH_NAME
+git pull origin BRANCH_NAME
+
+
+8. USEFUL CHECKS
+----------------
+# Show the current branch
+git branch --show-current
+
+# List local branches
+git branch
+
+# List remote branches
+git branch -r
+
+# Show the repository's remote URLs
+git remote -v
+
+# Show working-tree status
+git status
+
+# Show recent commits
+git log --oneline -5
+
+
+IMPORTANT TEAM RULES
+--------------------
+- Creating or saving a file locally does not upload it to GitHub.
+- A commit stays local until it is pushed.
+- Other team members can see pushed commits on GitHub.
+- Pull before starting work and before pushing if teammates may have updated
+  the same branch.
+- Avoid having multiple people edit the same files at the same time.
+- Use feature branches and pull requests to merge completed work into develop
+  or main.
+- Never commit passwords, API keys, or .env files. Add .env to .gitignore.
+
+COMMON ISSUE: "Permission denied"
+---------------------------------
+Check that:
+1. The collaborator accepted the GitHub invitation.
+2. They are signed in to the correct GitHub account.
+3. They have write access to the repository.
+4. The branch is not protected against their push.
